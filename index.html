@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blindagem Patrimonial &amp; Reputacional — Fernando Vale</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FAF8F3;
+    --paper-deep:#F3EFE6;
+    --ink:#1B1A17;
+    --navy:#10243F;
+    --navy-soft:#28425F;
+    --brass:#8C6A33;
+    --brass-bright:#A9803E;
+    --hair:#DEDAD0;
+    --muted:#6B6358;
+    --shadow: 0 1px 0 rgba(16,36,63,0.06);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Source Serif 4', Georgia, serif;
+    font-size:18px;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .mono{
+    font-family:'IBM Plex Mono', monospace;
+  }
+
+  /* ===== Reading column ===== */
+  .col{
+    max-width:700px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* ===== Texture: faint paper grain via layered gradients ===== */
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    background-image:
+      radial-gradient(rgba(16,36,63,0.025) 1px, transparent 1px);
+    background-size: 3px 3px;
+    opacity:0.5;
+    z-index:0;
+  }
+
+  /* ===================== COVER ===================== */
+  .cover{
+    position:relative;
+    min-height:100svh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:80px 32px;
+    background:
+      linear-gradient(180deg, var(--paper) 0%, var(--paper-deep) 100%);
+    overflow:hidden;
+  }
+
+  .cover-frame{
+    position:absolute;
+    inset:28px;
+    border:1px solid var(--hair);
+    pointer-events:none;
+  }
+  .cover-frame::before, .cover-frame::after{
+    content:"";
+    position:absolute;
+    width:34px; height:34px;
+    border:1px solid var(--brass);
+    opacity:0.55;
+  }
+  .cover-frame::before{ top:-1px; left:-1px; border-right:none; border-bottom:none; }
+  .cover-frame::after{ bottom:-1px; right:-1px; border-left:none; border-top:none; }
+
+  .cover-eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.32em;
+    color:var(--brass);
+    text-transform:uppercase;
+    margin-bottom:28px;
+    opacity:0;
+    animation: rise 0.9s ease forwards 0.15s;
+  }
+
+  .cover-rule{
+    width:64px;
+    height:1px;
+    background:var(--brass);
+    margin:0 auto 36px;
+    opacity:0;
+    animation: rise 0.9s ease forwards 0.3s;
+  }
+
+  .cover h1{
+    font-family:'Source Serif 4', Georgia, serif;
+    font-weight:700;
+    font-size:clamp(44px, 8vw, 78px);
+    line-height:1.04;
+    letter-spacing:-0.01em;
+    color:var(--navy);
+    margin:0;
+    opacity:0;
+    animation: rise 1s ease forwards 0.45s;
+  }
+  .cover h2{
+    font-family:'Source Serif 4', Georgia, serif;
+    font-weight:500;
+    font-style:italic;
+    font-size:clamp(20px, 3vw, 28px);
+    color:var(--navy-soft);
+    margin:14px 0 0;
+    opacity:0;
+    animation: rise 1s ease forwards 0.6s;
+  }
+
+  .cover-sub{
+    max-width:480px;
+    margin:34px auto 0;
+    font-size:17px;
+    line-height:1.65;
+    color:var(--muted);
+    font-style:italic;
+    opacity:0;
+    animation: rise 1s ease forwards 0.75s;
+  }
+
+  .cover-rule2{
+    width:64px;
+    height:1px;
+    background:var(--brass);
+    margin:48px auto 30px;
+    opacity:0;
+    animation: rise 1s ease forwards 0.9s;
+  }
+
+  .cover-byline{
+    opacity:0;
+    animation: rise 1s ease forwards 1.05s;
+  }
+  .cover-byline .name{
+    font-family:'IBM Plex Mono', monospace;
+    font-weight:600;
+    font-size:15px;
+    letter-spacing:0.12em;
+    color:var(--navy);
+  }
+  .cover-byline .role{
+    display:block;
+    margin-top:6px;
+    font-family:'Source Serif 4', serif;
+    font-style:italic;
+    font-size:15px;
+    color:var(--muted);
+  }
+
+  .cover-scroll{
+    position:absolute;
+    bottom:36px;
+    left:50%;
+    transform:translateX(-50%);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.2em;
+    color:var(--muted);
+    text-transform:uppercase;
+    opacity:0;
+    animation: rise 1s ease forwards 1.3s;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:8px;
+  }
+  .cover-scroll .line{
+    width:1px; height:28px;
+    background: linear-gradient(var(--brass), transparent);
+    animation: pulse-line 2.4s ease-in-out infinite;
+  }
+
+  @keyframes rise{
+    from{opacity:0; transform:translateY(14px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+  @keyframes pulse-line{
+    0%,100%{opacity:0.3;}
+    50%{opacity:1;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .cover-eyebrow,.cover-rule,.cover h1,.cover h2,.cover-sub,.cover-rule2,.cover-byline,.cover-scroll{
+      animation:none !important; opacity:1 !important;
+    }
+  }
+
+  /* ===================== SECTIONS ===================== */
+  section{
+    position:relative;
+    z-index:1;
+    padding:96px 0;
+    border-bottom:1px solid var(--hair);
+  }
+  section:last-of-type{ border-bottom:none; }
+
+  .kicker{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.28em;
+    text-transform:uppercase;
+    color:var(--brass);
+    margin:0 0 18px;
+  }
+
+  h2.title{
+    font-family:'Source Serif 4', serif;
+    font-weight:700;
+    font-size:clamp(30px, 4.4vw, 42px);
+    line-height:1.18;
+    color:var(--navy);
+    margin:0 0 22px;
+    letter-spacing:-0.01em;
+  }
+
+  p.lead{
+    font-style:italic;
+    font-size:21px;
+    line-height:1.6;
+    color:var(--navy-soft);
+    margin:0 0 34px;
+    max-width:62ch;
+  }
+
+  p{
+    margin:0 0 22px;
+    color:var(--ink);
+  }
+
+  blockquote{
+    margin:40px 0;
+    padding:4px 0 4px 28px;
+    border-left:2px solid var(--brass);
+    font-style:italic;
+    font-size:20px;
+    line-height:1.6;
+    color:var(--navy);
+  }
+
+  /* ===================== PRINCIPLE ENTRIES ===================== */
+  .principles{
+    margin-top:8px;
+  }
+
+  .principle{
+    position:relative;
+    padding:48px 0 48px 0;
+    border-top:1px solid var(--hair);
+  }
+  .principle:first-child{ border-top:1px solid var(--hair); margin-top:20px; }
+
+  .principle-head{
+    display:flex;
+    align-items:baseline;
+    gap:18px;
+    margin-bottom:14px;
+  }
+  .principle-num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:14px;
+    font-weight:600;
+    color:var(--brass);
+    letter-spacing:0.08em;
+    white-space:nowrap;
+  }
+  .principle h3{
+    font-family:'Source Serif 4', serif;
+    font-weight:600;
+    font-size:25px;
+    color:var(--navy);
+    margin:0;
+    line-height:1.32;
+  }
+
+  .principle .what{
+    font-size:16.5px;
+    color:var(--ink);
+    margin-bottom:18px;
+  }
+  .principle .what strong{
+    font-family:'IBM Plex Mono', monospace;
+    font-weight:600;
+    font-size:12.5px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--navy-soft);
+    display:block;
+    margin-bottom:8px;
+  }
+
+  .steps{
+    margin:0 0 20px;
+    padding:24px 28px 24px 28px;
+    background:var(--paper-deep);
+    border:1px solid var(--hair);
+    border-radius:2px;
+  }
+  .steps-label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--brass);
+    margin-bottom:14px;
+  }
+  .steps ol{
+    margin:0;
+    padding-left:0;
+    list-style:none;
+    counter-reset:step;
+  }
+  .steps li{
+    counter-increment:step;
+    position:relative;
+    padding-left:34px;
+    margin-bottom:13px;
+    font-size:16px;
+    line-height:1.6;
+    color:var(--ink);
+  }
+  .steps li:last-child{ margin-bottom:0; }
+  .steps li::before{
+    content: counter(step);
+    position:absolute;
+    left:0; top:1px;
+    width:22px; height:22px;
+    border:1px solid var(--brass);
+    color:var(--brass);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    font-weight:600;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:50%;
+    background:var(--paper);
+  }
+
+  .note{
+    font-size:15px;
+    color:var(--muted);
+    font-style:italic;
+    border-left:2px solid var(--hair);
+    padding-left:16px;
+    margin:0 0 18px;
+  }
+  .note strong{ color:var(--navy-soft); font-style:normal; }
+
+  .why{
+    font-size:16px;
+    color:var(--muted);
+    margin:0;
+  }
+  .why strong{
+    font-family:'IBM Plex Mono', monospace;
+    font-weight:600;
+    font-size:11.5px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--navy-soft);
+    margin-right:8px;
+  }
+
+  .sample{
+    margin:18px 0;
+    padding:18px 22px;
+    background:var(--navy);
+    color:#EDE7DA;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:14px;
+    line-height:1.75;
+    border-radius:2px;
+    white-space:pre-wrap;
+  }
+
+  /* ===================== MATRIX TABLE ===================== */
+  .matrix{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:10px;
+    font-size:15.5px;
+  }
+  .matrix th{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    text-align:left;
+    color:#fff;
+    background:var(--navy);
+    padding:14px 16px;
+    font-weight:600;
+  }
+  .matrix td{
+    padding:14px 16px;
+    border-bottom:1px solid var(--hair);
+    color:var(--ink);
+  }
+  .matrix tr:nth-child(even) td{
+    background:var(--paper-deep);
+  }
+  .matrix td.num{
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--brass);
+    font-weight:600;
+  }
+
+  /* ===================== CLOSING ===================== */
+  .closing{
+    text-align:center;
+    padding:120px 0 100px;
+  }
+  .closing blockquote{
+    text-align:left;
+    display:inline-block;
+    max-width:54ch;
+  }
+  .sign{
+    margin-top:64px;
+  }
+  .sign .rule{
+    width:64px; height:1px; background:var(--brass);
+    margin:0 auto 28px;
+  }
+  .sign .name{
+    font-family:'IBM Plex Mono', monospace;
+    font-weight:600;
+    font-size:16px;
+    letter-spacing:0.1em;
+    color:var(--navy);
+  }
+  .sign .role{
+    font-style:italic;
+    color:var(--muted);
+    font-size:15px;
+    margin-top:6px;
+  }
+
+  footer{
+    text-align:center;
+    padding:40px 0 60px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.14em;
+    color:var(--muted);
+    text-transform:uppercase;
+  }
+
+  /* ===================== RESPONSIVE ===================== */
+  @media (max-width:600px){
+    body{ font-size:16.5px; }
+    .col{ padding:0 22px; }
+    section{ padding:64px 0; }
+    .steps{ padding:20px 18px; }
+    .sample{ font-size:13px; padding:14px 16px; }
+    .matrix{ font-size:13.5px; }
+    .matrix th, .matrix td{ padding:10px 10px; }
+    .principle-head{ flex-direction:column; gap:6px; }
+  }
+
+  ::selection{
+    background: var(--brass);
+    color: #fff;
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<div class="cover">
+  <div class="cover-frame"></div>
+  <p class="cover-eyebrow">Protocolo de Proteção ao Cliente</p>
+  <div class="cover-rule"></div>
+  <h1>Blindagem</h1>
+  <h2>Patrimonial &amp; Reputacional</h2>
+  <p class="cover-sub">Como advogados de alto padrão protegem a confiança de seus clientes contra fraude e engenharia social</p>
+  <div class="cover-rule2"></div>
+  <div class="cover-byline">
+    <span class="name">FERNANDO VALE</span>
+    <span class="role">Advogado</span>
+  </div>
+  <div class="cover-scroll">
+    <span>Leia</span>
+    <span class="line"></span>
+  </div>
+</div>
+
+<div class="col">
+
+  <!-- ============ PREFÁCIO ============ -->
+  <section id="prefacio">
+    <p class="kicker">Prefácio</p>
+    <h2 class="title">A confiança é o ativo que defendemos primeiro</h2>
+    <p class="lead">Antes de qualquer petição, qualquer audiência, qualquer honorário — o que sustenta a relação entre advogado e cliente é a confiança de que a comunicação que chega até ele é, de fato, nossa.</p>
+    <p>Essa confiança vem sendo sistematicamente explorada. Criminosos utilizam inteligência artificial para coletar dados públicos de processos, simular a linguagem jurídica e abordar clientes fazendo-se passar por seus advogados — pedindo pagamentos antecipados, taxas fictícias ou "liberação" de valores que nunca existiram.</p>
+    <p>Este e-book não é um manual técnico de cibersegurança. É um conjunto curado de práticas — todas de implementação simples, sem custo e sem dependência de equipe técnica — que advogados sêniores adotam para proteger o que há de mais valioso em sua atuação: a credibilidade junto a seus clientes.</p>
+    <blockquote>"Segurança, para um escritório de advocacia, não é tecnologia. É disciplina de comunicação."</blockquote>
+  </section>
+
+  <!-- ============ PARTE I ============ -->
+  <section id="vetor">
+    <p class="kicker">Parte I</p>
+    <h2 class="title">O Vetor de Ataque</h2>
+    <p class="lead">Entender como o golpe se constrói é o primeiro passo para neutralizá-lo — não com tecnologia, mas com previsibilidade.</p>
+    <p>O golpista não invade sistemas. Ele consulta o que já é público: nome do advogado, número de processo, valor da causa, nome das partes. Com isso, monta uma abordagem que parece legítima — porque, em parte, é. A diferença entre a comunicação real e a fraudulenta nunca está no conteúdo; está sempre na ausência de um padrão verificável.</p>
+    <p>É exatamente esse padrão verificável que este e-book ensina a construir — de forma simples, repetível e sem custo.</p>
+  </section>
+
+  <!-- ============ PARTE II — PRINCÍPIOS ============ -->
+  <section id="principios">
+    <p class="kicker">Parte II</p>
+    <h2 class="title">Os Oito Princípios de Blindagem</h2>
+    <p class="lead">Nenhum exige ferramenta paga, equipe técnica ou curso de capacitação. O retorno está na consistência, não na sofisticação.</p>
+
+    <div class="principles">
+
+      <!-- 01 -->
+      <article class="principle">
+        <div class="principle-head">
+          <span class="principle-num">Art. 01</span>
+          <h3>Aviso permanente em todo documento que sai do escritório</h3>
+        </div>
+        <p class="what"><strong>O que fazer</strong>Inserir uma frase curta de aviso no rodapé de toda petição, contrato e e-mail que o escritório produz.</p>
+        <div class="steps">
+          <p class="steps-label">Passo a passo</p>
+          <ol>
+            <li>Abra o modelo padrão de petição ou contrato que você já usa no editor de texto.</li>
+            <li>Vá até a área de rodapé do documento (no Word: "Inserir" → "Rodapé", ou clique duas vezes na margem inferior da página).</li>
+            <li>Digite a frase de aviso (modelo abaixo).</li>
+            <li>Salve esse modelo como padrão, para que o rodapé apareça automaticamente em todo novo documento criado a partir dele.</li>
+          </ol>
+        </div>
+        <div class="sample">[Nome do Escritório] nunca solicita pagamentos, taxas ou depósitos por WhatsApp, ligação ou e-mail. Em caso de dúvida, confirme pelo telefone [seu número].</div>
+        <p class="why"><strong>Por que importa</strong>É o canal de maior alcance — acompanha tudo que chega aos autos, exatamente onde o golpista coleta seus dados.</p>
+      </article>
+
+      <!-- 02 -->
+      <article class="principle">
+        <div class="principle-head">
+          <span class="principle-num">Art. 02</span>
+          <h3>Assinatura de e-mail como segunda camada de aviso</h3>
+        </div>
+        <p class="what"><strong>O que fazer</strong>Configurar a assinatura padrão do seu e-mail com o mesmo aviso.</p>
+        <div class="steps">
+          <p class="steps-label">Passo a passo</p>
+          <ol>
+            <li>Abra seu provedor de e-mail (Gmail, Outlook, etc.).</li>
+            <li>Vá em "Configurações" (ícone de engrenagem) → procure por "Assinatura" ou "Assinaturas".</li>
+            <li>Cole o texto de aviso (modelo abaixo).</li>
+            <li>Marque a opção para que essa assinatura seja inserida automaticamente em toda mensagem nova.</li>
+            <li>Salve as alterações.</li>
+          </ol>
+        </div>
+        <div class="sample">Este escritório nunca solicita pagamentos via WhatsApp ou ligação. Confirme qualquer cobrança pelo telefone [seu número].</div>
+        <p class="why"><strong>Por que importa</strong>Aparece automaticamente em toda mensagem, sem exigir lembrança ou esforço recorrente.</p>
+      </article>
+
+      <!-- 03 -->
+      <article class="principle">
+        <div class="principle-head">
+          <span class="principle-num">Art. 03</span>
+          <h3>Identidade verificável na bio do WhatsApp Business</h3>
+        </div>
+        <p class="what"><strong>O que fazer</strong>Editar a descrição do perfil comercial no WhatsApp Business para incluir o aviso de segurança.</p>
+        <div class="steps">
+          <p class="steps-label">Passo a passo</p>
+          <ol>
+            <li>Abra o WhatsApp Business no celular.</li>
+            <li>Toque nos três pontinhos (menu) no canto superior direito → "Configurações".</li>
+            <li>Toque em "Configurações da empresa" → "Perfil".</li>
+            <li>Toque no campo "Descrição" e edite o texto.</li>
+            <li>Escreva o aviso de segurança (modelo abaixo) e toque em salvar.</li>
+          </ol>
+        </div>
+        <div class="sample">🔒 Nunca solicitamos pagamentos, taxas ou depósitos por aqui. Se receber mensagem suspeita pedindo dinheiro, não pague antes de confirmar pelo telefone [seu número].</div>
+        <p class="why"><strong>Por que importa</strong>Diferente de mensagens fixadas em conversas, esse texto não expira e fica visível a qualquer pessoa que acesse seu perfil.</p>
+      </article>
+
+      <!-- 04 -->
+      <article class="principle">
+        <div class="principle-head">
+          <span class="principle-num">Art. 04</span>
+          <h3>Mensagem fixada na conversa individual</h3>
+        </div>
+        <p class="what"><strong>O que fazer</strong>Fixar o aviso de segurança no topo de cada conversa individual com cliente.</p>
+        <div class="steps">
+          <p class="steps-label">Passo a passo</p>
+          <ol>
+            <li>Abra a conversa individual com o cliente (não funciona em grupos da mesma forma).</li>
+            <li>Envie a mensagem de aviso (modelo abaixo).</li>
+            <li>Toque e segure o dedo sobre essa mensagem (sem soltar, por cerca de 1 segundo).</li>
+            <li>No menu que aparecer, toque no ícone de alfinete (fixar).</li>
+            <li>Escolha o prazo de fixação: 24 horas, 7 dias ou 30 dias — recomenda-se 30 dias.</li>
+            <li>A mensagem aparecerá fixada no topo da conversa.</li>
+          </ol>
+        </div>
+        <div class="sample">🔒 AVISO DE SEGURANÇA — Nunca solicito pagamentos, taxas ou depósitos por aqui (WhatsApp). Qualquer cobrança deve ser confirmada pelo telefone oficial: [seu número]. Se receber mensagem suspeita pedindo dinheiro, NÃO PAGUE antes de confirmar comigo.</div>
+        <p class="note"><strong>Atenção:</strong> a fixação expira automaticamente ao fim do prazo escolhido — não existe opção "para sempre". É necessário repetir esse processo periodicamente.</p>
+        <p class="why"><strong>Por que importa</strong>Coloca o aviso no primeiro ponto de contato visual do cliente com a conversa, reforçando o padrão estabelecido na bio.</p>
+      </article>
+
+      <!-- 05 -->
+      <article class="principle">
+        <div class="principle-head">
+          <span class="principle-num">Art. 05</span>
+          <h3>A regra da não confirmação</h3>
+        </div>
+        <p class="what"><strong>O que fazer</strong>Orientar verbalmente cada cliente, no primeiro atendimento, sobre uma regra simples de proteção.</p>
+        <div class="steps">
+          <p class="steps-label">Passo a passo</p>
+          <ol>
+            <li>Durante a primeira reunião (presencial, por vídeo ou ligação), reserve um ou dois minutos para essa orientação.</li>
+            <li>Explique com suas palavras: nunca confirmar número de processo, valor da causa ou qualquer dado pessoal quando alguém ligar dizendo ser do escritório — apenas perguntar de volta.</li>
+            <li>Reforce isso por escrito também — pode incluir a mesma orientação no e-mail de boas-vindas ou no guia de segurança entregue ao cliente.</li>
+          </ol>
+        </div>
+        <p class="why"><strong>Por que importa</strong>Fraudes assistidas por IA dependem de o interlocutor completar a informação que o golpista não possui com certeza. Recusar a confirmação interrompe o roteiro automaticamente.</p>
+      </article>
+
+      <!-- 06 -->
+      <article class="principle">
+        <div class="principle-head">
+          <span class="principle-num">Art. 06</span>
+          <h3>Imutabilidade contratual dos dados bancários</h3>
+        </div>
+        <p class="what"><strong>O que fazer</strong>Incluir uma cláusula específica no contrato de honorários sobre dados bancários.</p>
+        <div class="steps">
+          <p class="steps-label">Passo a passo</p>
+          <ol>
+            <li>Abra o modelo de contrato de honorários que você já utiliza.</li>
+            <li>Localize a seção sobre forma de pagamento.</li>
+            <li>Adicione a cláusula de imutabilidade (modelo abaixo).</li>
+            <li>Inclua, logo abaixo, os dados bancários completos (banco, agência, conta, titular).</li>
+            <li>Salve esse modelo atualizado como padrão para todos os novos contratos.</li>
+          </ol>
+        </div>
+        <div class="sample">Nossos dados bancários para recebimento NUNCA mudam sem confirmação por escrito assinada. Qualquer solicitação de pagamento para conta diversa da informada neste contrato deve ser tratada como tentativa de fraude.</div>
+        <p class="why"><strong>Por que importa</strong>Neutraliza, por si só, a maior parte das fraudes por boleto ou PIX falso, ao remover qualquer ambiguidade prévia sobre o que é legítimo.</p>
+      </article>
+
+      <!-- 07 -->
+      <article class="principle">
+        <div class="principle-head">
+          <span class="principle-num">Art. 07</span>
+          <h3>Urgência como sinal de alerta, não de prioridade</h3>
+        </div>
+        <p class="what"><strong>O que fazer</strong>Ensinar o cliente a desconfiar de qualquer comunicação com prazo apertado.</p>
+        <div class="steps">
+          <p class="steps-label">Passo a passo</p>
+          <ol>
+            <li>No mesmo momento da orientação do Artigo 05, inclua esta regra adicional.</li>
+            <li>Explique que pedido de pagamento com prazo urgente é, por definição, suspeito — comunicação jurídica legítima nunca pressiona por tempo.</li>
+            <li>Se possível, registre essa frase também no guia de segurança ou no e-mail de boas-vindas, para reforço por escrito.</li>
+          </ol>
+        </div>
+        <p class="why"><strong>Por que importa</strong>A urgência artificial é o mecanismo psicológico mais usado em fraudes — desarmá-la verbalmente é mais eficaz que qualquer filtro técnico.</p>
+      </article>
+
+      <!-- 08 -->
+      <article class="principle">
+        <div class="principle-head">
+          <span class="principle-num">Art. 08</span>
+          <h3>Verificação pelo canal, não pelo conteúdo</h3>
+        </div>
+        <p class="what"><strong>O que fazer</strong>Orientar o cliente a verificar o número de telefone de origem antes de confiar em qualquer mensagem.</p>
+        <div class="steps">
+          <p class="steps-label">Passo a passo</p>
+          <ol>
+            <li>Explique ao cliente que ele deve sempre conferir se o número de quem está falando é exatamente o mesmo já salvo em sua agenda como sendo o seu.</li>
+            <li>Sugira que o cliente salve seu número oficial logo no início do atendimento, com um nome claro (ex.: "Dr. Fernando — Escritório").</li>
+            <li>Reforce que, se o número for diferente do salvo, é sinal de alerta — mesmo que a conversa pareça convincente.</li>
+          </ol>
+        </div>
+        <p class="why"><strong>Por que importa</strong>Discurso e aparência são facilmente simulados; o número de telefone real, raramente.</p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============ PARTE III — MATRIZ ============ -->
+  <section id="matriz">
+    <p class="kicker">Parte III</p>
+    <h2 class="title">Onde Aplicar Cada Princípio</h2>
+    <p class="lead">Uma matriz de referência rápida para revisão periódica.</p>
+    <table class="matrix">
+      <thead>
+        <tr>
+          <th>Canal</th>
+          <th>Princípio aplicável</th>
+          <th>Frequência de revisão</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Rodapé de documentos</td><td class="num">01</td><td>A cada novo modelo de petição</td></tr>
+        <tr><td>Assinatura de e-mail</td><td class="num">02</td><td>Configuração única</td></tr>
+        <tr><td>Bio do WhatsApp Business</td><td class="num">03</td><td>Trimestral</td></tr>
+        <tr><td>Conversa individual (pin)</td><td class="num">04</td><td>A cada 30 dias</td></tr>
+        <tr><td>Orientação verbal ao cliente</td><td class="num">05, 07, 08</td><td>No primeiro atendimento</td></tr>
+        <tr><td>Contrato de honorários</td><td class="num">06</td><td>A cada novo contrato</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============ PARTE IV — FECHAMENTO ============ -->
+  <section id="fechamento" class="closing">
+    <p class="kicker">Parte IV</p>
+    <h2 class="title">Disciplina como Diferencial</h2>
+    <p class="lead" style="margin-left:auto;margin-right:auto;">Nenhum dos oito princípios exige investimento técnico. O que exigem é consistência.</p>
+    <p style="text-align:left; max-width:62ch; margin-left:auto; margin-right:auto;">Escritórios que comunicam um padrão de segurança claro e repetido — no rodapé, na assinatura, na bio, na conversa, no contrato — não apenas reduzem o risco de fraude contra seus clientes. Eles comunicam, implicitamente, um padrão de cuidado que diferencia o atendimento.</p>
+    <p style="text-align:left; max-width:62ch; margin-left:auto; margin-right:auto;">A proteção começa onde a comunicação é mais simples: a forma como nos apresentamos, de forma idêntica, em todo canal, todas as vezes.</p>
+    <blockquote>"O cliente não precisa entender tecnologia para se proteger. Precisa apenas reconhecer, instantaneamente, quando algo foge do padrão que estabelecemos com ele."</blockquote>
+
+    <div class="sign">
+      <div class="rule"></div>
+      <div class="name">FERNANDO VALE</div>
+      <div class="role">Advogado</div>
+    </div>
+  </section>
+
+</div>
+
+<footer>Blindagem Patrimonial &amp; Reputacional</footer>
+
+</body>
+</html>
